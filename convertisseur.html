@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Convertisseur Excel → JSON</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<h2>Convertisseur Excel → JSON</h2>
+<p>Déposez votre fichier Excel ici :</p>
+<input type="file" id="fileInput" accept=".xlsx,.xls" />
+
+<pre id="output"></pre>
+
+<script>
+document.getElementById('fileInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+
+        const result = {};
+
+        workbook.SheetNames.forEach(sheetName => {
+            const sheet = workbook.Sheets[sheetName];
+            let json = XLSX.utils.sheet_to_json(sheet);
+
+            // Conversion automatique des dates Excel → YYYY-MM-DD
+            json = json.map(row => {
+                for (let key in row) {
+                    if (row[key] instanceof Date) {
+                        row[key] = row[key].toISOString().split("T")[0];
+                    }
+                }
+                return row;
+            });
+
+            result[sheetName] = json;
+        });
+
+        const json = JSON.stringify(result, null, 2);
+        document.getElementById('output').textContent = json;
+
+        // Téléchargement automatique
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "donnees.json";
+        a.click();
+    };
+
+    reader.readAsArrayBuffer(file);
+});
+</script>
+</body>
+</html>
