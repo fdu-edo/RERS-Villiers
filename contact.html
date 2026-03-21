@@ -1,34 +1,98 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Nous contacter</title>
-    <link rel="stylesheet" href="style.css">
-    <script defer src="script.js"></script>
+<meta charset="UTF-8">
+<title>Nous contacter</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
 
+<!-- TITRE + SOUS-TITRE IDENTIQUES AUX AUTRES PAGES -->
 <header class="header">
     <h1 id="titre"></h1>
     <p id="resume"></p>
 </header>
 
-<nav class="navbar">
+<!-- BANDEAU SANS LE BOUTON ÉVÉNEMENTS -->
+<div class="navbar">
     <a href="index.html">Accueil</a>
     <a href="propositions.html">Propositions</a>
     <a href="demandes.html">Demandes</a>
-    <a href="contact.html" class="right active">Nous contacter</a>
-</nav>
+    <a href="nous-contacter.html" class="active right">Nous contacter</a>
+</div>
 
-<main class="container">
+<div class="container">
+
     <h1>Nous contacter</h1>
 
-    <p>Pour toute question, proposition ou demande d’information concernant le RERS, vous pouvez nous écrire à :</p>
+    <!-- 1. Venir nous rencontrer -->
+    <h2>Venir nous rencontrer</h2>
+    <p>
+        Nous serons ravis de vous accueillir lors de nos permanences au RERS de Villiers‑sur‑Orge.<br>
+        Adresse : <strong>Maison des Associations, 91700 Villiers‑sur‑Orge</strong><br>
+        Pour connaître les horaires, consultez la section
+        <a href="index.html#evenements"><strong>Événements à venir</strong></a>
+        de la page d’accueil.
+    </p>
 
-    <p><strong>rers.villiers@gmail.com</strong></p>
+    <!-- 2. Envoyer un mail -->
+    <h2>Envoyer un mail</h2>
+    <p>
+        Vous pouvez nous écrire directement à :<br>
+        <a href="mailto:rers.villiers@gmail.com" style="font-size:1.2em; font-weight:bold;">
+            rers.villiers@gmail.com
+        </a>
+    </p>
 
-    <p>Ou venir nous rencontrer lors des réunions du RERS indiquées dans la section “Événements”.</p>
-</main>
+    <!-- 3. Formulaire -->
+    <h2>Utiliser le formulaire ci‑dessous</h2>
+
+    <form id="contactForm" style="margin-top:20px;">
+
+        <label for="nom"><strong>Votre nom :</strong></label><br>
+        <input type="text" id="nom" name="Nom" required
+               style="width:100%; padding:12px; font-size:1.1em; margin-bottom:20px;">
+
+        <label for="email"><strong>Votre adresse mail :</strong></label><br>
+        <input type="email" id="email" name="Email" required
+               style="width:100%; padding:12px; font-size:1.1em; margin-bottom:20px;">
+
+        <label for="message"><strong>Votre message :</strong></label><br>
+        <textarea id="message" name="Message" rows="6" required
+                  style="width:100%; padding:12px; font-size:1.1em; margin-bottom:20px;"></textarea>
+
+        <button type="submit"
+                style="padding:14px 24px; font-size:1.2em; background:#0055aa; color:white; border:none; border-radius:8px; cursor:pointer;">
+            Envoyer
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nom = document.getElementById("nom").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const destinataire = "f.dusolle.vso@gmail.com";
+
+    const objet = encodeURIComponent("Prise de contact – " + nom);
+
+    const corps =
+        "Nom : " + nom + "%0D%0A" +
+        "Email : " + email + "%0D%0A%0D%0A" +
+        message;
+
+    const mailto = "mailto:" + destinataire + "?subject=" + objet + "&body=" + corps;
+
+    window.location.href = mailto;
+});
+</script>
 
 </body>
 </html>

@@ -1,0 +1,102 @@
+{
+  "Accueil": [
+    {
+      "Titre": "RERS de Villiers-sur-Orge",
+      "Résumé": "Un réseau d'échanges réciproques de savoirs : chacun peut proposer ce qu'il sait faire et apprendre ce qu'il souhaite découvrir."
+    }
+  ],
+
+  "Propositions": [
+    {
+      "Prenom": "Marie",
+      "Publication": "2024-03-10",
+      "Titre": "Je propose de vous apprendre à faire du vélo",
+      "Description": "Séances adaptées aux débutants, en toute sécurité, au parc du centre."
+    },
+    {
+      "Prenom": "Luc",
+      "Publication": "2024-03-12",
+      "Titre": "Je propose de vous initier à l’aquarelle",
+      "Description": "Découverte du matériel, des lavis, des dégradés et des techniques simples."
+    },
+    {
+      "Prenom": "Sophie",
+      "Publication": "2024-03-15",
+      "Titre": "Je propose de vous apprendre à cuisiner des plats végétariens",
+      "Description": "Recettes simples, économiques et savoureuses."
+    },
+    {
+      "Prenom": "Hugo",
+      "Publication": "2024-03-18",
+      "Titre": "Je propose de vous apprendre les bases des LEGO techniques",
+      "Description": "Montage, mécanismes simples, astuces pour construire des modèles solides."
+    },
+    {
+      "Prenom": "Claire",
+      "Publication": "2024-03-20",
+      "Titre": "Je propose de vous initier à la méditation",
+      "Description": "Séances courtes, accessibles à tous, pour apprendre à respirer et se détendre."
+    }
+  ],
+
+  "Demandes": [
+    {
+      "Prenom": "Jean",
+      "Publication": "2024-03-11",
+      "Titre": "Je voudrais apprendre à tailler les rosiers",
+      "Description": "Je cherche quelqu’un pour m’expliquer la bonne période et les bons gestes."
+    },
+    {
+      "Prenom": "Emma",
+      "Publication": "2024-03-13",
+      "Titre": "Je voudrais apprendre à danser la valse",
+      "Description": "Je débute complètement et je cherche un accompagnement bienveillant."
+    },
+    {
+      "Prenom": "Paul",
+      "Publication": "2024-03-16",
+      "Titre": "Je voudrais apprendre à tricoter",
+      "Description": "Je souhaite commencer par les points simples et comprendre comment lire un modèle."
+    },
+    {
+      "Prenom": "Nadia",
+      "Publication": "2024-03-17",
+      "Titre": "Je voudrais apprendre à réparer un pneu de vélo",
+      "Description": "Je veux être autonome pour les petites réparations."
+    },
+    {
+      "Prenom": "Louis",
+      "Publication": "2024-03-19",
+      "Titre": "Je voudrais apprendre à utiliser mon smartphone",
+      "Description": "Photos, messages, applications : je cherche une aide pas à pas."
+    }
+  ],
+
+  "Événements": [
+    {
+      "Nom": "Réunion RERS : thème « Partage de savoirs manuels »",
+      "Date": "2024-04-18",
+      "Lieu": "Salle polyvalente"
+    },
+    {
+      "Nom": "Réunion RERS : thème « Apprendre ensemble »",
+      "Date": "2024-05-09",
+      "Lieu": "Maison des associations"
+    },
+    {
+      "Nom": "Groupe ouvert à tous : découverte de l’aquarelle",
+      "Date": "2024-04-27",
+      "Lieu": "Atelier municipal"
+    },
+    {
+      "Nom": "Groupe ouvert à tous : initiation au vélo en sécurité",
+      "Date": "2024-05-25",
+      "Lieu": "Parc du centre"
+    },
+    {
+      "Nom": "Groupe ouvert à tous : atelier jardinage",
+      "Date": "2024-06-08",
+      "Lieu": "Jardin partagé"
+    }
+  ]
+}

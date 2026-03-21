@@ -5,98 +5,100 @@
       "Résumé": "Un réseau d'échanges réciproques de savoirs : chacun peut proposer ce qu'il sait faire et apprendre ce qu'il souhaite découvrir."
     }
   ],
-
   "Propositions": [
     {
-      "Prenom": "Marie",
-      "Publication": "2024-03-10",
-      "Titre": "Je propose de vous apprendre à faire du vélo",
-      "Description": "Séances adaptées aux débutants, en toute sécurité, au parc du centre."
-    },
-    {
-      "Prenom": "Luc",
-      "Publication": "2024-03-12",
-      "Titre": "Je propose de vous initier à l’aquarelle",
-      "Description": "Découverte du matériel, des lavis, des dégradés et des techniques simples."
-    },
-    {
-      "Prenom": "Sophie",
-      "Publication": "2024-03-15",
-      "Titre": "Je propose de vous apprendre à cuisiner des plats végétariens",
-      "Description": "Recettes simples, économiques et savoureuses."
+      "Prenom": "Claire",
+      "Publication": "20/03/2024",
+      "Titre": "Je propose de vous initier à la méditation",
+      "Description": "Séances courtes, accessibles à tous, pour apprendre à respirer et se détendre."
     },
     {
       "Prenom": "Hugo",
-      "Publication": "2024-03-18",
+      "Publication": "18/03/2024",
       "Titre": "Je propose de vous apprendre les bases des LEGO techniques",
       "Description": "Montage, mécanismes simples, astuces pour construire des modèles solides."
     },
     {
-      "Prenom": "Claire",
-      "Publication": "2024-03-20",
-      "Titre": "Je propose de vous initier à la méditation",
-      "Description": "Séances courtes, accessibles à tous, pour apprendre à respirer et se détendre."
+      "Prenom": "Sophie",
+      "Publication": "15/03/2024",
+      "Titre": "Je propose de vous apprendre à cuisiner des plats végétariens",
+      "Description": "Recettes simples, économiques et savoureuses."
+    },
+    {
+      "Prenom": "Luc",
+      "Publication": "12/03/2024",
+      "Titre": "Je propose de vous initier à l’aquarelle",
+      "Description": "Découverte du matériel, des lavis, des dégradés et des techniques simples."
+    },
+    {
+      "Prenom": "Marie",
+      "Publication": "10/03/2024",
+      "Titre": "Je propose de vous apprendre à faire du vélo",
+      "Description": "Séances adaptées aux débutants, en toute sécurité, au parc du centre."
     }
   ],
-
   "Demandes": [
     {
-      "Prenom": "Jean",
-      "Publication": "2024-03-11",
-      "Titre": "Je voudrais apprendre à tailler les rosiers",
-      "Description": "Je cherche quelqu’un pour m’expliquer la bonne période et les bons gestes."
-    },
-    {
-      "Prenom": "Emma",
-      "Publication": "2024-03-13",
-      "Titre": "Je voudrais apprendre à danser la valse",
-      "Description": "Je débute complètement et je cherche un accompagnement bienveillant."
-    },
-    {
-      "Prenom": "Paul",
-      "Publication": "2024-03-16",
-      "Titre": "Je voudrais apprendre à tricoter",
-      "Description": "Je souhaite commencer par les points simples et comprendre comment lire un modèle."
+      "Prenom": "Louis",
+      "Publication": "19/03/2024",
+      "Titre": "Je voudrais apprendre à utiliser mon smartphone",
+      "Description": "Photos, messages, applications : je cherche une aide pas à pas."
     },
     {
       "Prenom": "Nadia",
-      "Publication": "2024-03-17",
+      "Publication": "17/03/2024",
       "Titre": "Je voudrais apprendre à réparer un pneu de vélo",
       "Description": "Je veux être autonome pour les petites réparations."
     },
     {
-      "Prenom": "Louis",
-      "Publication": "2024-03-19",
-      "Titre": "Je voudrais apprendre à utiliser mon smartphone",
-      "Description": "Photos, messages, applications : je cherche une aide pas à pas."
+      "Prenom": "Paul",
+      "Publication": "16/03/2024",
+      "Titre": "Je voudrais apprendre à tricoter",
+      "Description": "Je souhaite commencer par les points simples et comprendre comment lire un modèle."
+    },
+    {
+      "Prenom": "Emma",
+      "Publication": "13/03/2024",
+      "Titre": "Je voudrais apprendre à danser la valse",
+      "Description": "Je débute complètement et je cherche un accompagnement bienveillant."
+    },
+    {
+      "Prenom": "Jean",
+      "Publication": "11/03/2024",
+      "Titre": "Je voudrais apprendre à tailler les rosiers",
+      "Description": "Je cherche quelqu’un pour m’expliquer la bonne période et les bons gestes."
     }
   ],
-
   "Événements": [
     {
-      "Nom": "Réunion RERS : thème « Partage de savoirs manuels »",
-      "Date": "2024-04-18",
-      "Lieu": "Salle polyvalente"
+      "Nom": "Réunion RERS : accueil des nouveaux ",
+      "Date": "27/03/2026",
+      "Lieu": "MDC"
+    },
+    {
+      "Nom": "Groupe ouvert à tous : atelier jardinage",
+      "Date": "08/06/2024",
+      "Lieu": "Jardin partagé"
+    },
+    {
+      "Nom": "Groupe ouvert à tous : initiation au vélo en sécurité",
+      "Date": "25/05/2024",
+      "Lieu": "Parc du centre"
     },
     {
       "Nom": "Réunion RERS : thème « Apprendre ensemble »",
-      "Date": "2024-05-09",
+      "Date": "09/05/2024",
       "Lieu": "Maison des associations"
     },
     {
       "Nom": "Groupe ouvert à tous : découverte de l’aquarelle",
-      "Date": "2024-04-27",
+      "Date": "27/04/2024",
       "Lieu": "Atelier municipal"
     },
     {
-      "Nom": "Groupe ouvert à tous : initiation au vélo en sécurité",
-      "Date": "2024-05-25",
-      "Lieu": "Parc du centre"
-    },
-    {
-      "Nom": "Groupe ouvert à tous : atelier jardinage",
-      "Date": "2024-06-08",
-      "Lieu": "Jardin partagé"
+      "Nom": "Réunion RERS : thème « Partage de savoirs manuels »",
+      "Date": "18/04/2024",
+      "Lieu": "Salle polyvalente"
     }
   ]
 }

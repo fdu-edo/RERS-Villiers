@@ -3,16 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <title>Convertisseur Excel → JSON</title>
+
+<!-- Bibliothèque XLSX -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        font-size: 22px;
+        padding: 40px;
+        background: #f2f4f7;
+        color: #333;
+        line-height: 1.7;
+    }
+
+    h2 {
+        font-size: 2.4em;
+        color: #003d7a;
+        margin-bottom: 25px;
+    }
+
+    input[type="file"] {
+        font-size: 1.2em;
+        padding: 14px;
+        margin-top: 20px;
+    }
+
+    button {
+        font-size: 1.2em;
+        padding: 16px 26px;
+        margin-top: 25px;
+        background: #0055aa;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #003d7a;
+    }
+
+    #output {
+        margin-top: 35px;
+        padding: 25px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        font-size: 0.9em;
+        white-space: pre-wrap;
+    }
+</style>
+
 </head>
 <body>
+
 <h2>Convertisseur Excel → JSON</h2>
-<p>Déposez votre fichier Excel ici :</p>
+
+<p>Sélectionnez votre fichier Excel (.xlsx) :</p>
 <input type="file" id="fileInput" accept=".xlsx,.xls" />
+
+<br>
+<button id="downloadBtn" style="display:none;">Télécharger le JSON</button>
 
 <pre id="output"></pre>
 
 <script>
+let dernierJSON = "";
+
+/* --- Conversion Excel → Date française jj/mm/aaaa --- */
+function excelDateToFrench(serial) {
+    const utc_days = Math.floor(serial - 25569);
+    const utc_value = utc_days * 86400;
+    const date = new Date(utc_value * 1000);
+
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const year = date.getUTCFullYear();
+
+    return `${day}/${month}/${year}`;
+}
+
+/* --- Convertit jj/mm/aaaa → Date JS pour trier --- */
+function frenchToDate(str) {
+    const [j, m, a] = str.split("/");
+    return new Date(`${a}-${m}-${j}`);
+}
+
 document.getElementById('fileInput').addEventListener('change', function(e) {
     const file = e.target.files[0];
     const reader = new FileReader();
@@ -27,33 +104,50 @@ document.getElementById('fileInput').addEventListener('change', function(e) {
             const sheet = workbook.Sheets[sheetName];
             let json = XLSX.utils.sheet_to_json(sheet);
 
-            // Conversion automatique des dates Excel → YYYY-MM-DD
+            /* --- Conversion automatique des dates Excel --- */
             json = json.map(row => {
                 for (let key in row) {
-                    if (row[key] instanceof Date) {
-                        row[key] = row[key].toISOString().split("T")[0];
+                    const keyLower = key.toLowerCase();
+
+                    if (typeof row[key] === "number" &&
+                        (keyLower.includes("date") || keyLower.includes("publication"))) {
+                        row[key] = excelDateToFrench(row[key]);
                     }
                 }
                 return row;
             });
 
+            /* --- Tri par date décroissante --- */
+            if (sheetName === "Propositions" || sheetName === "Demandes" || sheetName === "Événements") {
+                json.sort((a, b) => {
+                    const da = a.Publication || a.Date;
+                    const db = b.Publication || b.Date;
+                    return frenchToDate(db) - frenchToDate(da);
+                });
+            }
+
             result[sheetName] = json;
         });
 
-        const json = JSON.stringify(result, null, 2);
-        document.getElementById('output').textContent = json;
+        dernierJSON = JSON.stringify(result, null, 2);
+        document.getElementById('output').textContent = dernierJSON;
 
-        // Téléchargement automatique
-        const blob = new Blob([json], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "donnees.json";
-        a.click();
+        document.getElementById('downloadBtn').style.display = "inline-block";
     };
 
     reader.readAsArrayBuffer(file);
 });
+
+/* --- Téléchargement manuel du JSON --- */
+document.getElementById('downloadBtn').addEventListener('click', function() {
+    const blob = new Blob([dernierJSON], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "donnees.json";
+    a.click();
+});
 </script>
+
 </body>
 </html>
