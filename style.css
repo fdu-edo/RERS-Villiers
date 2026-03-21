@@ -4,22 +4,35 @@ body {
     font-family: "Segoe UI", Arial, sans-serif;
     background: #f2f4f7;
     color: #333;
+    font-size: 22px;          /* Taille globale encore augmentée */
+    line-height: 1.7;         /* Très bonne lisibilité */
 }
 
 /* --- En-tête --- */
 .header {
     background: #0055aa;
     color: white;
-    padding: 40px 20px;
+    padding: 60px 20px;       /* Plus d’espace */
     text-align: center;
+}
+
+.header h1 {
+    font-size: 2.8em;         /* Titre principal très lisible */
+    margin-bottom: 12px;
+    color: white;             /* Titre principal en blanc */
+}
+
+.header p {
+    font-size: 1.4em;         /* Résumé plus grand */
+    opacity: 0.95;
 }
 
 /* --- Barre de navigation --- */
 .navbar {
     background: white;
-    padding: 10px 20px;
+    padding: 16px 22px;
     display: flex;
-    gap: 20px;
+    gap: 28px;
     border-bottom: 1px solid #ddd;
 }
 
@@ -27,8 +40,9 @@ body {
     text-decoration: none;
     color: #0055aa;
     font-weight: bold;
-    padding: 8px 12px;
-    border-radius: 4px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 1.25em;        /* Menu plus grand */
 }
 
 .navbar a.active,
@@ -45,13 +59,21 @@ body {
 /* --- Contenu principal --- */
 .container {
     max-width: 900px;
-    margin: 30px auto;
+    margin: 45px auto;
     padding: 0 20px;
 }
 
 /* --- Titres --- */
-h1, h2 {
+h1 {
     color: #003d7a;
+    font-size: 2.4em;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #003d7a;
+    font-size: 2em;
+    margin-bottom: 18px;
 }
 
 /* --- Cartes --- */
@@ -62,23 +84,32 @@ h1, h2 {
 
 .card-list li {
     background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    font-size: 1.2em;         /* Texte des cartes encore plus grand */
 }
 
 /* --- Meta info (prénom + date) --- */
 .meta {
-    font-size: 0.9em;
+    font-size: 1em;
     color: #666;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
 }
 
 /* --- Responsive --- */
 @media (max-width: 600px) {
+    body {
+        font-size: 20px;
+    }
+
     .navbar {
         flex-direction: column;
-        gap: 10px;
+        gap: 14px;
+    }
+
+    .navbar .right {
+        margin-left: 0;
     }
 }
